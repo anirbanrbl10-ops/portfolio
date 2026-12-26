@@ -34,8 +34,15 @@ document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe
 const contactForm = document.querySelector("#contact-form");
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const status = contactForm.querySelector(".form-status");
-  const name = new FormData(contactForm).get("name");
-  status.textContent = `Thanks${name ? `, ${name}` : ""}. This form isn't connected yet, so your message wasn't sent.`;
-  contactForm.reset();
+  const formData = new FormData(contactForm);
+  const subject = formData.get("project");
+  const body = [
+    `Name: ${formData.get("name")}`,
+    `Email: ${formData.get("email")}`,
+    "",
+    "Message:",
+    formData.get("message"),
+  ].join("\n");
+  const mailto = `mailto:anirbanrbl10@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
 });
